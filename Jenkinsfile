@@ -13,11 +13,7 @@ pipeline {
 
         stage('Build Docker Image') {
             steps {
-                dir('Python') {
-                    sh '''
-                        docker build -t python-flask-app:v1 .
-                    '''
-                }
+                sh 'docker build -t python-flask-app:v1 .'
             }
         }
 

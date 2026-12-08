@@ -51,7 +51,7 @@ page = response.read().decode()
 
 assert response.status == 200
 assert 'Pink Theory' in page
-assert 'Not here to' in page
+assert 'blend' in page
 
 print('Website is working correctly!')
 print('Pink Theory page loaded successfully.')

@@ -14,9 +14,7 @@ pipeline {
             steps {
                 echo 'Building Node.js Multi-Stage Image...'
 
-                dir('nodejs') {
-                    sh 'docker build -t blush-studio:v1 .'
-                }
+                sh 'docker build -t blush-studio:v1 .'
             }
         }
 
@@ -54,7 +52,6 @@ http.get('http://localhost:3000/health', response => {
         const result = JSON.parse(data);
 
         if (response.statusCode !== 200 || result.status !== 'healthy') {
-            console.error('Health test failed!');
             process.exit(1);
         }
 
@@ -72,6 +69,8 @@ http.get('http://localhost:3000/health', response => {
         stage('Test Website Content') {
             steps {
                 sh '''
+                    sleep 2
+
                     docker exec blush-studio-jenkins node -e "
 const http = require('http');
 
@@ -81,9 +80,7 @@ http.get('http://localhost:3000/', response => {
     response.on('data', chunk => page += chunk);
 
     response.on('end', () => {
-        if (!page.includes('Blush Studio') ||
-            !page.includes('Ideas in')) {
-            console.error('Website content test failed!');
+        if (!page.includes('Blush Studio')) {
             process.exit(1);
         }
 

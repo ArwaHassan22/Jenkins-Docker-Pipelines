@@ -1,117 +1,370 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pink Theory — A Little Different</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
-</head>
-<body>
+:root {
+    --pink: #e98da9;
+    --deep-pink: #c94f78;
+    --soft-pink: #f8e4e9;
+    --cream: #fffaf5;
+    --ink: #292124;
+    --muted: #82747a;
+}
 
-    <nav class="navbar">
-        <a class="brand" href="/">pink<span>theory.</span></a>
-        <div class="nav-links">
-            <a href="#story">Our story</a>
-            <a href="#details">The details</a>
-            <a class="nav-button" href="#hello">Say hello ↗</a>
-        </div>
-    </nav>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
 
-    <main>
-        <section class="hero">
-            <div class="hero-copy">
-                <div class="eyebrow">
-                    <span class="dot"></span>
-                    A LITTLE SPACE ON THE INTERNET
-                </div>
+body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
 
-                <h1>Not here to<br>blend <span>in.</span></h1>
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-                <p class="intro">
-                    A small corner of the web with a little more
-                    personality, a little more color, and a lot
-                    less ordinary.
-                </p>
+.navbar {
+    height: 86px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eee4e5;
+}
 
-                <a href="#story" class="main-button">
-                    Get to know us <span>↗</span>
-                </a>
+.brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+}
 
-                <div class="tiny-note">
-                    MADE WITH CARE & A TOUCH OF PINK
-                </div>
-            </div>
+.brand span {
+    color: var(--deep-pink);
+}
 
-            <div class="hero-art">
-                <div class="art-top">THE PINK EDITION · NO. 001</div>
-                <div class="pink-orbit orbit-one"></div>
-                <div class="pink-orbit orbit-two"></div>
-                <div class="flower">✳</div>
-                <div class="art-word">pretty<br>good<br>things.</div>
-                <div class="art-bottom">
-                    <span>LESS ORDINARY</span>
-                    <span>MORE YOU ♥</span>
-                </div>
-            </div>
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    font-size: 12px;
+    font-weight: 600;
+}
 
-            <div class="side-note">A FRESH PERSPECTIVE — 2026</div>
-        </section>
+.nav-links a:not(.nav-button):hover {
+    color: var(--deep-pink);
+}
 
-        <section class="story" id="story">
-            <div class="section-label">01 / THE IDEA</div>
-            <div>
-                <h2>Good things don't<br>have to be <em>complicated.</em></h2>
-                <p>
-                    Sometimes all it takes is a fresh idea, a thoughtful
-                    detail, and the courage to do things a little differently.
-                    This is our little reminder to keep creating.
-                </p>
-            </div>
-        </section>
+.nav-button {
+    padding: 12px 19px;
+    border: 1px solid var(--ink);
+    border-radius: 30px;
+    transition: .25s;
+}
 
-        <section class="details" id="details">
-            <div class="section-label">02 / THE LITTLE DETAILS</div>
-            <div class="cards">
-                <article class="detail-card card-pink">
-                    <span class="card-number">01</span>
-                    <div class="card-icon">✳</div>
-                    <h3>Made to feel different.</h3>
-                    <p>Thoughtful details. A distinctive point of view.</p>
-                </article>
+.nav-button:hover {
+    background: var(--ink);
+    color: white;
+}
 
-                <article class="detail-card card-cream">
-                    <span class="card-number">02</span>
-                    <div class="card-icon">↗</div>
-                    <h3>Always evolving.</h3>
-                    <p>Curiosity keeps good ideas moving forward.</p>
-                </article>
+.hero {
+    min-height: 660px;
+    padding: 90px 10% 100px;
+    display: grid;
+    grid-template-columns: 1fr 0.9fr;
+    align-items: center;
+    gap: 65px;
+    position: relative;
+}
 
-                <article class="detail-card card-dark">
-                    <span class="card-number">03</span>
-                    <div class="card-icon">♡</div>
-                    <h3>Never just ordinary.</h3>
-                    <p>A little personality goes a long way.</p>
-                </article>
-            </div>
-        </section>
+.eyebrow, .section-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--deep-pink);
+}
 
-        <section class="closing" id="hello">
-            <div class="closing-flower">✳</div>
-            <p>THAT'S THE WHOLE POINT.</p>
-            <h2>Make room for<br><em>something lovely.</em></h2>
-            <a href="#top" class="main-button">Back to the top ↑</a>
-        </section>
-    </main>
+.eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 
-    <footer>
-        <a class="brand" href="/">pink<span>theory.</span></a>
-        <p>A little different. Always.</p>
-        <span>© 2026 PINK THEORY</span>
-    </footer>
+.dot {
+    width: 8px;
+    height: 8px;
+    background: var(--pink);
+    border-radius: 50%;
+    box-shadow: 0 0 0 5px var(--soft-pink);
+}
 
-</body>
-</html>
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(65px, 8vw, 105px);
+    line-height: .99;
+    letter-spacing: -5px;
+    margin: 28px 0;
+}
+
+.hero h1 span {
+    color: var(--deep-pink);
+    font-style: italic;
+}
+
+.intro {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+    max-width: 390px;
+}
+
+.main-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    background: var(--deep-pink);
+    color: white;
+    padding: 16px 23px;
+    border-radius: 3px;
+    margin-top: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s;
+}
+
+.main-button:hover {
+    background: var(--ink);
+    transform: translateY(-3px);
+}
+
+.tiny-note {
+    margin-top: 48px;
+    color: #aa9ba0;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.hero-art {
+    height: 440px;
+    background: #f1b7c7;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.art-top, .art-bottom {
+    position: absolute;
+    left: 25px;
+    right: 25px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+.art-top {
+    top: 25px;
+}
+
+.art-bottom {
+    bottom: 25px;
+}
+
+.art-word {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(55px, 6vw, 83px);
+    line-height: .9;
+    letter-spacing: -4px;
+    color: #873d57;
+    position: relative;
+    z-index: 1;
+}
+
+.pink-orbit {
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 50%;
+    width: 330px;
+    height: 330px;
+}
+
+.orbit-one {
+    transform: rotate(35deg) scaleX(.65);
+}
+
+.orbit-two {
+    transform: rotate(-35deg) scaleX(.65);
+}
+
+.flower {
+    position: absolute;
+    top: 80px;
+    right: 45px;
+    color: white;
+    font-size: 65px;
+    animation: float 5s ease-in-out infinite;
+}
+
+@keyframes float {
+    50% { transform: translateY(-12px) rotate(20deg); }
+}
+
+.side-note {
+    position: absolute;
+    right: 3%;
+    bottom: 40px;
+    writing-mode: vertical-rl;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #a9949b;
+}
+
+.story {
+    padding: 100px 13%;
+    background: #f8e9ed;
+    display: grid;
+    grid-template-columns: .55fr 1.45fr;
+    gap: 50px;
+}
+
+.story h2, .closing h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 62px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+}
+
+.story h2 em, .closing h2 em {
+    color: var(--deep-pink);
+    font-weight: 500;
+}
+
+.story p {
+    max-width: 530px;
+    color: var(--muted);
+    line-height: 2;
+    font-size: 14px;
+    margin-top: 25px;
+}
+
+.details {
+    padding: 100px 10%;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 45px;
+}
+
+.detail-card {
+    min-height: 270px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    transition: .3s;
+}
+
+.detail-card:hover {
+    transform: translateY(-8px);
+}
+
+.card-pink { background: #f3c1cf; }
+.card-cream { background: #f3eee5; }
+.card-dark { background: #33272c; color: white; }
+
+.card-number {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.card-icon {
+    font-size: 40px;
+    margin: 30px 0 18px;
+    color: var(--deep-pink);
+}
+
+.detail-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 23px;
+    font-weight: 600;
+}
+
+.detail-card p {
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.card-dark p { color: #d1c2c7; }
+
+.closing {
+    background: #f3c1cf;
+    padding: 90px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.closing > p {
+    font-size: 10px;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+}
+
+.closing h2 {
+    font-size: clamp(43px, 6vw, 75px);
+}
+
+.closing-flower {
+    font-size: 90px;
+    color: rgba(255,255,255,.6);
+    margin-bottom: 15px;
+}
+
+footer {
+    padding: 35px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+footer p, footer > span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+@media (max-width: 800px) {
+    .navbar { padding: 0 6%; }
+    .nav-links { gap: 14px; }
+    .nav-links a:not(.nav-button) { display: none; }
+
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 70px 7%;
+        gap: 45px;
+    }
+
+    .hero-art { height: 360px; }
+    .side-note { display: none; }
+
+    .story {
+        grid-template-columns: 1fr;
+        padding: 75px 8%;
+        gap: 30px;
+    }
+
+    .cards { grid-template-columns: 1fr; }
+    .detail-card { min-height: 240px; }
+    footer { flex-wrap: wrap; }
+}

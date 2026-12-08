@@ -7,20 +7,23 @@ pipeline {
         stage('Checkout') {
             steps {
                 echo 'Blush Studio Pipeline Started!'
+                checkout scm
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                echo 'Building Node.js Multi-Stage Image...'
+                echo 'Building Blush Studio Node.js Website...'
 
-                sh 'docker build -t blush-studio:v1 .'
+                sh '''
+                    docker build -t blush-studio:v1 .
+                '''
             }
         }
 
         stage('Run Docker Container') {
             steps {
-                echo 'Starting Blush Studio...'
+                echo 'Starting Blush Studio Website...'
 
                 sh '''
                     docker rm -f blush-studio-jenkins || true
@@ -35,7 +38,7 @@ pipeline {
 
         stage('Test Application') {
             steps {
-                echo 'Testing Node.js Application...'
+                echo 'Testing Blush Studio Website...'
 
                 sh '''
                     sleep 3
@@ -43,7 +46,7 @@ pipeline {
                     docker exec blush-studio-jenkins node -e "
 const http = require('http');
 
-http.get('http://localhost:3000/health', response => {
+http.get('http://127.0.0.1:3000/health', response => {
     let data = '';
 
     response.on('data', chunk => data += chunk);
@@ -51,14 +54,20 @@ http.get('http://localhost:3000/health', response => {
     response.on('end', () => {
         const result = JSON.parse(data);
 
-        if (response.statusCode !== 200 || result.status !== 'healthy') {
+        assertHealthy = response.statusCode === 200 &&
+                        result.status === 'healthy';
+
+        if (!assertHealthy) {
+            console.error('Application health check failed!');
             process.exit(1);
         }
 
-        console.log('Health test passed!');
+        console.log('HTTP Status:', response.statusCode);
+        console.log('Blush Studio application is responding!');
+        console.log('Application test passed successfully!');
     });
 }).on('error', error => {
-    console.error(error);
+    console.error('Application test failed:', error);
     process.exit(1);
 });
 "
@@ -68,23 +77,26 @@ http.get('http://localhost:3000/health', response => {
 
         stage('Test Website Content') {
             steps {
-                sh '''
-                    sleep 2
+                echo 'Testing Blush Studio Website Content...'
 
+                sh '''
                     docker exec blush-studio-jenkins node -e "
 const http = require('http');
 
-http.get('http://localhost:3000/', response => {
+http.get('http://127.0.0.1:3000/', response => {
     let page = '';
 
     response.on('data', chunk => page += chunk);
 
     response.on('end', () => {
-        if (!page.includes('Blush Studio')) {
+        if (response.statusCode !== 200 ||
+            !page.includes('Blush Studio')) {
+            console.error('Website content test failed!');
             process.exit(1);
         }
 
-        console.log('Website content test passed!');
+        console.log('Blush Studio content found!');
+        console.log('Website content test passed successfully!');
     });
 }).on('error', error => {
     console.error(error);

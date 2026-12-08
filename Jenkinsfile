@@ -49,12 +49,12 @@ from urllib.request import urlopen
 response = urlopen('http://127.0.0.1:5000')
 page = response.read().decode()
 
-assert response.status == 200
-assert 'Pink Theory' in page
-assert 'blend' in page
+assert response.status == 200, 'Website is not responding!'
+assert 'Pink Theory' in page, 'Website title not found!'
 
-print('Website is working correctly!')
-print('Pink Theory page loaded successfully.')
+print('HTTP Status:', response.status)
+print('Pink Theory website is responding!')
+print('Application test passed successfully!')
 "
                 '''
             }

@@ -1,1 +1,12 @@
 
+{
+  "name": "blush-studio",
+  "version": "1.0.0",
+  "description": "A creative Node.js website",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node -e \"const http = require('http'); http.get('http://localhost:3000/health', r => { let d=''; r.on('data', c => d+=c); r.on('end', () => { if(r.statusCode !== 200 || JSON.parse(d).status !== 'healthy') process.exit(1); console.log('Health test passed!'); }); }).on('error', () => process.exit(1));\""
+  }
+}
+

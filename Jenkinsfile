@@ -6,19 +6,25 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                echo 'Python Flask Pipeline Started!'
+                echo 'Pink Theory Pipeline Started!'
                 checkout scm
             }
         }
 
         stage('Build Docker Image') {
             steps {
-                sh 'docker build -t python-flask-app:v1 .'
+                echo 'Building Pink Theory Website...'
+
+                sh '''
+                    docker build -t python-flask-app:v1 .
+                '''
             }
         }
 
         stage('Run Docker Container') {
             steps {
+                echo 'Starting Pink Theory Website...'
+
                 sh '''
                     docker rm -f python-flask-jenkins || true
 
@@ -32,15 +38,23 @@ pipeline {
 
         stage('Test Application') {
             steps {
+                echo 'Testing Pink Theory Website...'
+
                 sh '''
                     sleep 3
 
                     docker exec python-flask-jenkins python -c "
 from urllib.request import urlopen
+
 response = urlopen('http://127.0.0.1:5000')
-body = response.read().decode()
-print(body)
-assert body == 'Hello, World!'
+page = response.read().decode()
+
+assert response.status == 200
+assert 'Pink Theory' in page
+assert 'Not here to' in page
+
+print('Website is working correctly!')
+print('Pink Theory page loaded successfully.')
 "
                 '''
             }
@@ -49,11 +63,11 @@ assert body == 'Hello, World!'
 
     post {
         success {
-            echo 'Python Flask Pipeline Completed Successfully!'
+            echo 'Pink Theory Pipeline Completed Successfully!'
         }
 
         failure {
-            echo 'Python Flask Pipeline Failed!'
+            echo 'Pink Theory Pipeline Failed!'
         }
 
         always {
